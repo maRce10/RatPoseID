@@ -1,6 +1,7 @@
 """Exports the DeepLabCut (TensorFlow, ResNet-50) pose model to ONNX, so the program needs no DeepLabCut or TensorFlow.
 Run with the DeepLabCut environment (deeplabcut 2.3, tensorflow 2.10, tf2onnx):
     python export_pose.py <dlc project folder> <output .onnx>
+then: python fix_pose_onnx.py <output .onnx> (needed on Apple chips)
 Outputs of the ONNX model: part_prob (batch, h/8, w/8, 14) and locref (batch, h/8, w/8, 28, not yet multiplied by locref_stdev)."""
 import os, sys, glob
 os.environ["CUDA_VISIBLE_DEVICES"] = "-1"; os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
