@@ -8,11 +8,16 @@ STRIDE, LOCREF_STDEV = 8.0, 7.2801
 
 
 def session(path, threads=0):
+    """ONNX Runtime session: an NVIDIA (CUDA) or DirectML graphics card if this ONNX Runtime has one, otherwise the processor.
+    CoreML (macOS) is not used: it cannot compile these models."""
     import onnxruntime as ort
     o = ort.SessionOptions()
     if threads: o.intra_op_num_threads = threads
-    prov = [p for p in ("CUDAExecutionProvider", "DmlExecutionProvider", "CoreMLExecutionProvider", "CPUExecutionProvider") if p in ort.get_available_providers()]
-    return ort.InferenceSession(path, o, providers=prov)
+    gpu = [p for p in ("CUDAExecutionProvider", "DmlExecutionProvider") if p in ort.get_available_providers()]
+    if gpu:
+        try: return ort.InferenceSession(path, o, providers=gpu + ["CPUExecutionProvider"])
+        except Exception: pass
+    return ort.InferenceSession(path, o, providers=["CPUExecutionProvider"])
 
 
 def decode(pp, lr):
