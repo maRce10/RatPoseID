@@ -1,0 +1,170 @@
+[
+  {
+    "objectID": "runtime.html",
+    "href": "runtime.html",
+    "title": "Running time",
+    "section": "",
+    "text": "RatPoseID looks at every frame of the video twice: once to find the body points and once to describe the image of the rat. Both steps use deep neural networks on the processor, so analysing video is much slower than watching it.\nMeasured on a desktop computer with an Intel Core i9-13900K processor, for one minute of video (30 frames per second):\n\n\n\nProcessor cores used\nMinutes of analysis per minute of video\n\n\n\n\n4\nabout 10\n\n\n8\nabout 6.5\n\n\nall (24)\nabout 6\n\n\n\nA typical laptop is probably two or three times slower than the 4-core line. As a guide:\n\n\n\nVideo\nDesktop computer\nLaptop (rough estimate)\n\n\n\n\n1 min\n6–10 min\n20–30 min\n\n\n10 min\n1–2 h\n3–5 h\n\n\n30 min\n3–5 h\n10–15 h\n\n\n\nThe bar in the program shows an estimate of the time left after the first minute. Long analyses can be left running overnight; videos already finished keep their results if the analysis is cancelled. To try the program first, use Analyze only the first 1 minutes.\nVideos at more than 30 frames per second or larger than 480 pixels high are converted while they are analysed: this adds a little time to read them, but the analysis itself takes the same time.\nThe program does not use a graphics card yet."
+  },
+  {
+    "objectID": "usage.html",
+    "href": "usage.html",
+    "title": "How to use it",
+    "section": "",
+    "text": "The window has four numbered sections, filled from top to bottom, and the Analyze button."
+  },
+  {
+    "objectID": "usage.html#videos",
+    "href": "usage.html#videos",
+    "title": "How to use it",
+    "section": "1. Videos",
+    "text": "1. Videos\nPress Add files… or Add folder… (MP4, AVI, MOV, MKV and other common formats). Each video is checked when it is added; the list shows its length and, if needed, a note such as 60.0 frames/s, analyzed at 30: the program converts videos with another frame rate or size while it analyses them (the original files are never changed). Videos that cannot be read are not added, and the program says why.\nEach video should show one rat, filmed from above, for the whole video."
+  },
+  {
+    "objectID": "usage.html#results-folder",
+    "href": "usage.html#results-folder",
+    "title": "How to use it",
+    "section": "2. Results folder",
+    "text": "2. Results folder\nThe folder where the tables are saved. If it already has results, files with the same names are replaced."
+  },
+  {
+    "objectID": "usage.html#distance-moved",
+    "href": "usage.html#distance-moved",
+    "title": "How to use it",
+    "section": "3. Distance moved",
+    "text": "3. Distance moved\nThe distance is the length of the path of the centre of the rat (the middle of its spine), measured six times per second. To give it in centimeters, the program needs to know how many pixels make a centimeter:\n\n\n\n\n\n\n\nOption\nWhen to use it\n\n\n\n\nIn pixels (not calibrated)\nTo compare videos filmed with the same camera, at the same height.\n\n\nArena of the lab that filmed the training videos\nOnly for videos of that arena and camera (50 × 50 cm floor, 852 × 480 pixels).\n\n\nCalibrate once for all videos\nYour own arena, with the camera in the same place in all videos.\n\n\nCalibrate each video separately\nThe camera moved or zoomed between videos.\n\n\n\nCalibrate… opens a frame of the video. Choose:\n\nBox: click the four corners of the arena floor, in order: top left, top right, bottom right, bottom left, and type the width and height of the floor in cm. This also corrects for a camera that is not exactly above the arena, so it is the best option when the four corners are visible.\nLine: click the two ends of something of known length at floor level (for example, one side of the floor) and type its length in cm.\n\nMark the floor, not the top of the walls: seen from above, the top of the walls looks bigger than the floor, and the rat walks on the floor. Right click removes the last point. When calibrating each video, Use the points of the previous video repeats the last points (handy when the camera barely moved), and Skip this video leaves it in pixels. The calibration is saved in the results folder (calibration.json)."
+  },
+  {
+    "objectID": "usage.html#options",
+    "href": "usage.html#options",
+    "title": "How to use it",
+    "section": "4. Options",
+    "text": "4. Options\n\nSummary in bins of … minutes: length of the intervals of the by_bin table (1 minute by default).\nTable format: Excel or CSV.\nAnalyze only the first … minutes: to try the program, or to analyse the same part of every video (0 = the whole video).\nSave the body points: a table with the 14 tracked points of every frame, in the format of DeepLabCut, for other analyses."
+  },
+  {
+    "objectID": "usage.html#analyze",
+    "href": "usage.html#analyze",
+    "title": "How to use it",
+    "section": "Analyze",
+    "text": "Analyze\nPress Analyze. The bar shows the progress and an estimate of the time left. Each video goes through two steps: the body points (about half of the time) and the images and behaviors. Cancel stops the analysis; the videos already finished keep their results."
+  },
+  {
+    "objectID": "usage.html#the-results",
+    "href": "usage.html#the-results",
+    "title": "How to use it",
+    "section": "The results",
+    "text": "The results\n\n\n\n\n\n\n\nFile\nContent\n\n\n\n\nsummary\nOne row per video: analyzed_min; for each behavior &lt;behavior&gt;_s (seconds), &lt;behavior&gt;_pct (percent of the time) and &lt;behavior&gt;_episodes; distance_cm and cm_per_min (or _px without calibration); frames_with_tracking (share of frames where the spine was tracked reliably; low values mean the rat was often hidden or out of view).\n\n\nby_bin\nThe same in intervals: seconds of each behavior and distance in each interval.\n\n\nper_video/&lt;video&gt;_timeline.csv\nThe behavior of every 1/6 s (start_s, end_s, behavior) and the probability of each behavior.\n\n\nper_video/&lt;video&gt;_episodes.csv\nEvery episode: behavior, start, end and duration in seconds. An episode is a continuous stretch of the same behavior.\n\n\nper_video/&lt;video&gt;_points.csv\n(optional) The 14 body points (x, y in pixels of the original video, and likelihood).\n\n\nabout_these_results.txt\nA short explanation of the files.\n\n\n\nAll files are in English, whatever the language of the program.\n\n\n\n\n\n\nChecking the results\n\n\n\nThe timeline can be compared with the video to check doubtful parts. Grooming deserves a check when it matters: the program misses some short grooming bouts (see Performance)."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "RatPoseID",
+    "section": "",
+    "text": "RatPoseID is a free program for Windows, Mac and Ubuntu that watches videos of a rat filmed from above and tells you, moment by moment, what it is doing: walking, grooming, standing still, rearing or resting. It also measures how far the rat moved. You do not need to know programming, and the program works offline once it is installed."
+  },
+  {
+    "objectID": "index.html#what-it-does",
+    "href": "index.html#what-it-does",
+    "title": "RatPoseID",
+    "section": "What it does",
+    "text": "What it does\n\n\n\n\n\n\n\nBehavior\nWhat it looks like\n\n\n\n\nLocomotion\nthe rat walks or runs from one place to another\n\n\nGrooming\nthe rat cleans its face or body with its paws or mouth\n\n\nImmobility\nthe rat is still, upright and alert (not lying down)\n\n\nRearing\nthe rat stands on its hind legs\n\n\nResting\nthe rat is lying down, as if to sleep\n\n\n\nFor each video you get (Excel or CSV):\n\nSummary: seconds and percent of the time spent on each behavior, number of episodes of each behavior, and distance moved.\nBy interval (one minute by default): the same for each interval, to see how behavior changes along the session.\nTimeline: the behavior every 1/6 of a second, with the probability of each behavior, and the list of episodes.\nOptionally, the 14 tracked body points in every frame, in the format of DeepLabCut.\n\nHow well does it work? In rats it had never seen, the program agrees with a trained observer about as well as a second trained observer does for locomotion, immobility, rearing and resting. Grooming is harder: the program finds about 7 of every 10 seconds of grooming. Details in Performance.\n\n\n\n\n\n\nThe kind of video it was trained with\n\n\n\nWhite rats, filmed from above, in an arena with a dark floor, at 30 frames per second. Videos with another frame rate or size are converted when they are analysed. Other conditions (dark rats, a light floor, a tilted camera, several rats) have not been tested, and the results may be wrong."
+  },
+  {
+    "objectID": "index.html#download",
+    "href": "index.html#download",
+    "title": "RatPoseID",
+    "section": "Download",
+    "text": "Download\n\n\n\nYour computer\nInstaller\n\n\n\n\nWindows 10 or 11 (64-bit)\n⬇ RatPoseID_instalador.exe\n\n\nMac with an Apple chip (M1 or later)\n⬇ RatPoseID_mac_apple_silicon.dmg\n\n\nMac with an Intel processor\n⬇ RatPoseID_mac_intel.dmg\n\n\nUbuntu 22.04 or later (64-bit)\n⬇ RatPoseID_ubuntu_amd64.deb\n\n\n\nThese links always download the latest version. Older versions and release notes are on the releases page. You do not need a GitHub account. To know which Mac you have, open the Apple menu → About This Mac: it says Chip: Apple M… or Processor: Intel.\nRequirements: about 2 GB of free disk space and 8 GB of RAM. Python is not needed, and neither is a graphics card: the program runs on the processor. Analysing video takes time: see Running time."
+  },
+  {
+    "objectID": "index.html#installation",
+    "href": "index.html#installation",
+    "title": "RatPoseID",
+    "section": "Installation",
+    "text": "Installation\n\n\n\n\n\n\nWhy does my computer warn me?\n\n\n\nThe installers are not digitally signed (signing certificates are expensive for a free academic tool), so your browser, Windows or macOS will show warnings the first time. The steps below show how to get past them.\n\n\n\nWindowsMacUbuntu\n\n\n1 Keep the download. Your browser may say the file “is not commonly downloaded” or “could be dangerous”.\n\nEdge: hover over the download → ⋯ → Keep → Show more → Keep anyway.\nChrome: Download anyway (or Keep).\n\n2 Run the installer. Double-click RatPoseID_instalador.exe. If a blue window says “Windows protected your PC”, click More info and then Run anyway.\n3 Install only for you. If it asks who to install it for, choose Install for me only. This does not need an administrator password.\n4 Finish. Accept the suggested folder, tick Create a desktop shortcut if you want one, press Install and then Finish.\n5 Open it from the Start menu or the desktop.\nUninstall: Settings → Apps → RatPoseID → Uninstall.\n\n\n1 Open the download (the .dmg file) and drag RatPoseID onto the Applications folder.\n2 Open RatPoseID from Applications. The first time, macOS says that it cannot check the program. Press Done (not Move to Trash).\n3 Go to System Settings → Privacy & Security, scroll down to the message about RatPoseID and press Open Anyway. macOS asks for your password and opens the program. This is needed only once.\nIf macOS says instead that RatPoseID “is damaged”, open the Terminal program, paste this line, press Enter and open RatPoseID again:\nxattr -dr com.apple.quarantine /Applications/RatPoseID.app\nUninstall: drag RatPoseID from Applications to the Trash.\n\n\n1 Install the package. Open a terminal in the folder of the download and run:\nsudo apt install ./RatPoseID_ubuntu_amd64.deb\n2 Open RatPoseID from the applications menu, or with the command ratposeid.\nUninstall: sudo apt remove ratposeid.\n\n\n\nThe first time, the program can take up to a minute to open. To try it, analyse a short video with Analyze only the first 1 minutes (see How to use it).\n\nIf something goes wrong\n\n\n\nProblem\nWhat to do\n\n\n\n\nThe antivirus deletes or blocks the installer (Windows)\nA common false alarm with packaged Python programs. Restore the file from the antivirus quarantine or ask your IT staff to allow it.\n\n\nA download link gives “404”\nTry again in some minutes, or open the releases page.\n\n\nA video is not added to the list\nThe program cannot read it. Convert it to MP4 (for example with the free program HandBrake) and add it again."
+  },
+  {
+    "objectID": "index.html#about",
+    "href": "index.html#about",
+    "title": "RatPoseID",
+    "section": "About",
+    "text": "About\nRatPoseID was developed at the Centro de Investigación en Neurociencias (Neuroscience Research Center) of the Universidad de Costa Rica. The body-point model and the first version of the classifier were developed in the lab by Laura Montes. The source code is in the GitHub repository.\nThe research behind the program (labelled videos and comparison of many models) has its own site: Rat behavior classification."
+  },
+  {
+    "objectID": "performance.html",
+    "href": "performance.html",
+    "title": "Performance",
+    "section": "",
+    "text": "All numbers below come from cross-validation by rat: the model was trained 14 times, each time leaving out all the clips of one rat, and tested on the rat it had not seen. This is how the program will be used, on new animals. The model in the program is trained with all the rats, so it should do at least as well. A second trained observer labelled 45 of the clips; the same measures for that person show how far two people agree."
+  },
+  {
+    "objectID": "performance.html#moment-by-moment",
+    "href": "performance.html#moment-by-moment",
+    "title": "Performance",
+    "section": "Moment by moment",
+    "text": "Moment by moment\nAgreement with the reference observer for each 1/6 s (F1: 1 is perfect agreement; it balances behaviors the model marks that were not there and behaviors it misses):\n\n\n\nBehavior\nModel\nSecond person\n\n\n\n\nLocomotion\n0.75\n0.78\n\n\nGrooming\n0.70\n0.93\n\n\nImmobility\n0.78\n0.83\n\n\nRearing\n0.90\n0.95\n\n\nResting\n0.92\n0.86\n\n\nMean\n0.81\n0.87\n\n\n\nOverall, 85 % of the moments get the same behavior as the reference observer."
+  },
+  {
+    "objectID": "performance.html#time-spent-on-each-behavior",
+    "href": "performance.html#time-spent-on-each-behavior",
+    "title": "Performance",
+    "section": "Time spent on each behavior",
+    "text": "Time spent on each behavior\nSeconds of each behavior per clip, model against reference (clips of about 1 min). Concordance is 1 when the seconds are exactly the same in every clip.\n\n\n\n\n\n\n\n\n\nBehavior\nConcordance, model\nConcordance, second person\nAverage difference, model\n\n\n\n\nLocomotion\n0.88\n0.92\n−0.5 s\n\n\nGrooming\n0.86\n0.98\n−0.2 s (7 % of grooming time)\n\n\nImmobility\n0.91\n0.88\n−0.7 s\n\n\nRearing\n0.96\n0.98\n+0.5 s\n\n\nResting\n0.99\n0.95\n+0.9 s"
+  },
+  {
+    "objectID": "performance.html#episodes",
+    "href": "performance.html#episodes",
+    "title": "Performance",
+    "section": "Episodes",
+    "text": "Episodes\nAn episode is a continuous stretch of the same behavior. Share of the reference’s episodes that the model also found (an episode counts as found when the model’s episode overlaps it by at least half):\n\n\n\nBehavior\nModel\nSecond person\n\n\n\n\nLocomotion\n70 %\n69 %\n\n\nGrooming\n62 %\n91 %\n\n\nImmobility\n56 %\n77 %\n\n\nRearing\n84 %\n93 %\n\n\nResting\n66 %\n64 %"
+  },
+  {
+    "objectID": "performance.html#what-it-can-be-used-for",
+    "href": "performance.html#what-it-can-be-used-for",
+    "title": "Performance",
+    "section": "What it can be used for",
+    "text": "What it can be used for\n\nTime spent on locomotion, immobility, rearing and resting: ready, at about the level of a second person.\nNumber of episodes of locomotion and rearing: usable. Of immobility and resting: uncertain, also between people.\nGrooming: total grooming time is about right on average, but the program misses some short bouts, and in about 1 of every 5 clips with grooming it found none. Check grooming results by eye when they matter.\nDistance moved: follows the time a person marked as locomotion (correlation 0.77 across clips).\n\nThese results apply to videos like those of training: white rats on a dark floor, filmed from above."
+  },
+  {
+    "objectID": "model.html",
+    "href": "model.html",
+    "title": "The model",
+    "section": "",
+    "text": "RatPoseID analyses each video in four steps.\nflowchart LR\n  V[Video] --&gt; P[Body points&lt;br/&gt;14 per frame]\n  V --&gt; I[Images of the rat&lt;br/&gt;and of its movement]\n  P --&gt; W[Description of each&lt;br/&gt;1.5-s window, every 1/6 s]\n  I --&gt; W\n  W --&gt; T[Decision trees:&lt;br/&gt;probability of each behavior]\n  T --&gt; S[Smoothing:&lt;br/&gt;sequence of behaviors]\n  P --&gt; D[Distance moved]"
+  },
+  {
+    "objectID": "model.html#body-points",
+    "href": "model.html#body-points",
+    "title": "The model",
+    "section": "1. Body points",
+    "text": "1. Body points\nA DeepLabCut model (ResNet-50) trained in the lab finds 14 points in every frame: nose, both ears, three points along the spine, four hips, the base of the tail and three points along the tail. It was converted to the ONNX format so that the program does not need DeepLabCut or TensorFlow; on the same video it gives the same points as DeepLabCut (differences below 0.0001 pixels). The points then go through the same median filter as DeepLabCut’s “filtered” output."
+  },
+  {
+    "objectID": "model.html#description-of-each-moment",
+    "href": "model.html#description-of-each-moment",
+    "title": "The model",
+    "section": "2. Description of each moment",
+    "text": "2. Description of each moment\nEvery 1/6 of a second, a window of 1.5 s (45 frames) is described with:\n\nPosture and movement from the body points: distances between points, angles, speed of each part of the body, how stretched the body is, and the same measures summarised over the surrounding seconds (up to 10 s), because what the rat did just before and after helps to tell behaviors apart.\nSilhouette: the outline of the rat (it is white on a dark floor), its size and shape, and how many of its pixels change from frame to frame.\nAn image network (DINOv2, a network trained by Meta on millions of images without labels) applied to a square around the rat and to an image of its movement. It describes texture and fine movement, such as the paws rubbing the face in grooming."
+  },
+  {
+    "objectID": "model.html#behavior",
+    "href": "model.html#behavior",
+    "title": "The model",
+    "section": "3. Behavior",
+    "text": "3. Behavior\nDecision trees (four HistGradientBoosting models, averaged) give the probability of each behavior in each window. A hidden Markov model then chooses the most likely sequence: it knows that behaviors last a while and which changes are common, so it removes isolated one-window flickers. Grooming gets extra weight in this step, because the trees tend to under-detect it."
+  },
+  {
+    "objectID": "model.html#distance",
+    "href": "model.html#distance",
+    "title": "The model",
+    "section": "4. Distance",
+    "text": "4. Distance\nThe centre of the rat is the mean of the three spine points (only where they were found reliably), with gaps filled and a 5-frame median filter; the path is measured six times per second, so that small tracking jitter is not counted as movement."
+  },
+  {
+    "objectID": "model.html#training-data",
+    "href": "model.html#training-data",
+    "title": "The model",
+    "section": "Training data",
+    "text": "Training data\nThe model was trained with 70 clips (from 17 s to 4 min each) of 14 rats, labelled frame by frame by a trained observer, about 85 minutes in total. The choice of features and model, and many alternatives that were tried (other image networks, video networks, neural networks instead of trees, tuning), are described in the research site."
+  }
+]
