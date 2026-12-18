@@ -1,0 +1,32 @@
+---
+title: "Running time"
+toc: true
+---
+
+RatPoseID looks at every frame of the video twice: once to find the body points and once to describe the image of the rat.
+Both steps use deep neural networks on the processor, so analysing video is **much slower than watching it**.
+
+Measured on a desktop computer with an Intel Core i9-13900K processor, for one minute of video (30 frames per second):
+
+| Processor cores used | Minutes of analysis per minute of video |
+|---|---|
+| 4 | about 10 |
+| 8 | about 6.5 |
+| all (24) | about 6 |
+
+A typical laptop is probably two or three times slower than the 4-core line. As a guide:
+
+| Video | Desktop computer | Laptop (rough estimate) |
+|---|---|---|
+| 1 min | 6–10 min | 20–30 min |
+| 10 min | 1–2 h | 3–5 h |
+| 30 min | 3–5 h | 10–15 h |
+
+The bar in the program shows an estimate of the time left after the first minute. Long analyses can be left running
+overnight; videos already finished keep their results if the analysis is cancelled. To try the program first, use
+**Analyze only the first 1 minutes**.
+
+Videos at more than 30 frames per second or larger than 480 pixels high are converted while they are analysed: this adds
+a little time to read them, but the analysis itself takes the same time.
+
+The program does not use a graphics card yet.
