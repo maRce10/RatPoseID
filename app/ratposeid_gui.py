@@ -20,6 +20,13 @@ else:
     BASE = os.path.dirname(os.path.abspath(__file__))
     sys.path.insert(0, os.path.join(BASE, "..", "engine"))   # development
 sys.path.insert(0, BASE)
+if getattr(sys, "frozen", False) and sys.platform == "darwin":
+    # in the macOS app bundle OpenCV's loader looks for its binary in Resources/cv2 while PyInstaller puts it in Frameworks/cv2
+    # ("recursion is detected during loading of cv2"): load the binary module directly
+    import glob, importlib.util
+    for _so in glob.glob(os.path.join(BASE, "cv2", "cv2*.so")) + glob.glob(os.path.join(BASE, "..", "Resources", "cv2", "cv2*.so")):
+        _spec = importlib.util.spec_from_file_location("cv2", _so); _m = importlib.util.module_from_spec(_spec)
+        sys.modules["cv2"] = _m; _spec.loader.exec_module(_m); break
 import i18n
 from i18n import tr, LANGS
 TABLE_FORMATS = {"Excel (.xlsx)": "xlsx", "CSV (.csv)": "csv"}
