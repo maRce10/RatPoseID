@@ -1,0 +1,366 @@
+{
+ "En píxeles (sin calibrar)": {
+  "en": "In pixels (not calibrated)",
+  "pt": "Em pixels (sem calibrar)"
+ },
+ "Arena del laboratorio que filmó los videos de entrenamiento (piso de 50 × 50 cm, misma cámara)": {
+  "en": "Arena of the lab that filmed the training videos (50 × 50 cm floor, same camera)",
+  "pt": "Arena do laboratório que filmou os vídeos de treinamento (piso de 50 × 50 cm, mesma câmera)"
+ },
+ "Calibrar una vez para todos los videos (misma cámara y arena)": {
+  "en": "Calibrate once for all videos (same camera and arena)",
+  "pt": "Calibrar uma vez para todos os vídeos (mesma câmera e arena)"
+ },
+ "Calibrar cada video por aparte (la cámara cambió entre videos)": {
+  "en": "Calibrate each video separately (the camera changed between videos)",
+  "pt": "Calibrar cada vídeo separadamente (a câmera mudou entre vídeos)"
+ },
+ "puntos del cuerpo": {
+  "en": "body points",
+  "pt": "pontos do corpo"
+ },
+ "imágenes y conductas": {
+  "en": "images and behaviors",
+  "pt": "imagens e comportamentos"
+ },
+ "piso de {w:g} × {h:g} cm": {
+  "en": "floor of {w:g} × {h:g} cm",
+  "pt": "piso de {w:g} × {h:g} cm"
+ },
+ "Calibrar la distancia": {
+  "en": "Calibrate the distance",
+  "pt": "Calibrar a distância"
+ },
+ "Acerca de RatPoseID": {
+  "en": "About RatPoseID",
+  "pt": "Sobre o RatPoseID"
+ },
+ "La distancia se da en píxeles: sirve para comparar videos filmados con la misma cámara y a la misma altura.": {
+  "en": "Distance is given in pixels: useful to compare videos filmed with the same camera at the same height.",
+  "pt": "A distância é dada em pixels: serve para comparar vídeos filmados com a mesma câmera e à mesma altura."
+ },
+ "línea de {l:g} cm ({p:.1f} píxeles por cm)": {
+  "en": "line of {l:g} cm ({p:.1f} pixels per cm)",
+  "pt": "linha de {l:g} cm ({p:.1f} pixels por cm)"
+ },
+ "Listo: {k} de {n} videos analizados en {m} min ({d}).": {
+  "en": "Done: {k} of {n} videos analyzed in {m} min ({d}).",
+  "pt": "Pronto: {k} de {n} vídeos analisados em {m} min ({d})."
+ },
+ "Guardar": {
+  "en": "Save",
+  "pt": "Salvar"
+ },
+ "No se puede leer el video {v}.": {
+  "en": "The video {v} cannot be read.",
+  "pt": "Não é possível ler o vídeo {v}."
+ },
+ "conducta de ratas en videos (desplazamiento, acicalamiento, inmovilidad, levantamiento, descanso) y distancia recorrida": {
+  "en": "rat behavior in videos (locomotion, grooming, immobility, rearing, resting) and distance moved",
+  "pt": "comportamento de ratos em vídeos (locomoção, autolimpeza, imobilidade, levantamento, repouso) e distância percorrida"
+ },
+ "1. Videos (filmados desde arriba)": {
+  "en": "1. Videos (filmed from above)",
+  "pt": "1. Vídeos (filmados de cima)"
+ },
+ "2. Carpeta donde guardar los resultados": {
+  "en": "2. Folder for the results",
+  "pt": "2. Pasta onde salvar os resultados"
+ },
+ "3. Distancia recorrida": {
+  "en": "3. Distance moved",
+  "pt": "3. Distância percorrida"
+ },
+ "4. Opciones": {
+  "en": "4. Options",
+  "pt": "4. Opções"
+ },
+ "Analizar": {
+  "en": "Analyze",
+  "pt": "Analisar"
+ },
+ "Cancelar": {
+  "en": "Cancel",
+  "pt": "Cancelar"
+ },
+ "Abrir la carpeta de resultados": {
+  "en": "Open the results folder",
+  "pt": "Abrir a pasta de resultados"
+ },
+ "Listo para analizar.": {
+  "en": "Ready to analyze.",
+  "pt": "Pronto para analisar."
+ },
+ "versión": {
+  "en": "version",
+  "pt": "versão"
+ },
+ "Copiar la cita": {
+  "en": "Copy the citation",
+  "pt": "Copiar a citação"
+ },
+ "Agregue primero los videos.": {
+  "en": "Add the videos first.",
+  "pt": "Adicione primeiro os vídeos."
+ },
+ "Solo para videos de la misma arena y cámara que los de entrenamiento (852 × 480 píxeles). Para otras arenas, calibre.": {
+  "en": "Only for videos of the same arena and camera as the training videos (852 × 480 pixels). For other arenas, calibrate.",
+  "pt": "Apenas para vídeos da mesma arena e câmera dos de treinamento (852 × 480 pixels). Para outras arenas, calibre."
+ },
+ "Revisando los videos...": {
+  "en": "Checking the videos...",
+  "pt": "Verificando os vídeos..."
+ },
+ "Escoja la carpeta con los videos": {
+  "en": "Choose the folder with the videos",
+  "pt": "Escolha a pasta com os vídeos"
+ },
+ "Hay {n} videos en las subcarpetas de esa carpeta y {m} en la carpeta misma.\n\n¿Incluir también los de las subcarpetas?": {
+  "en": "There are {n} videos in the subfolders of that folder and {m} in the folder itself.\n\nInclude the ones in the subfolders too?",
+  "pt": "Há {n} vídeos nas subpastas dessa pasta e {m} na própria pasta.\n\nIncluir também os das subpastas?"
+ },
+ "No hay videos en esa carpeta.": {
+  "en": "There are no videos in that folder.",
+  "pt": "Não há vídeos nessa pasta."
+ },
+ "{n} videos, {m} min en total": {
+  "en": "{n} videos, {m} min in total",
+  "pt": "{n} vídeos, {m} min no total"
+ },
+ "Escoja la carpeta de resultados": {
+  "en": "Choose the results folder",
+  "pt": "Escolha a pasta de resultados"
+ },
+ "Escoja primero los videos.": {
+  "en": "Choose the videos first.",
+  "pt": "Escolha primeiro os vídeos."
+ },
+ "Escoja la carpeta donde guardar los resultados.": {
+  "en": "Choose the folder for the results.",
+  "pt": "Escolha a pasta onde salvar os resultados."
+ },
+ "Falta calibrar la distancia: presione \"Calibrar...\" o escoja otra opción.": {
+  "en": "The distance is not calibrated yet: press \"Calibrate...\" or choose another option.",
+  "pt": "A distância ainda não foi calibrada: pressione \"Calibrar...\" ou escolha outra opção."
+ },
+ "Cancelando...": {
+  "en": "Cancelling...",
+  "pt": "Cancelando..."
+ },
+ "Usar los puntos del video anterior": {
+  "en": "Use the points of the previous video",
+  "pt": "Usar os pontos do vídeo anterior"
+ },
+ "Haga clic en las 4 esquinas del piso en este orden: arriba a la izquierda, arriba a la derecha, abajo a la derecha, abajo a la izquierda. Esto también corrige una cámara que no está justo encima de la arena. Clic derecho borra el último punto.": {
+  "en": "Click the 4 corners of the floor in this order: top left, top right, bottom right, bottom left. This also corrects for a camera that is not right above the arena. Right click removes the last point.",
+  "pt": "Clique nos 4 cantos do piso nesta ordem: superior esquerdo, superior direito, inferior direito, inferior esquerdo. Isso também corrige uma câmera que não está exatamente acima da arena. O clique direito apaga o último ponto."
+ },
+ "Haga clic en los dos extremos de algo de largo conocido, a la altura del piso (por ejemplo, un lado del piso de la arena). Clic derecho borra el último punto.": {
+  "en": "Click the two ends of something of known length, at floor level (for example, one side of the arena floor). Right click removes the last point.",
+  "pt": "Clique nas duas extremidades de algo de comprimento conhecido, na altura do piso (por exemplo, um lado do piso da arena). O clique direito apaga o último ponto."
+ },
+ "Escriba las medidas en centímetros (números mayores que cero).": {
+  "en": "Type the measurements in centimeters (numbers greater than zero).",
+  "pt": "Escreva as medidas em centímetros (números maiores que zero)."
+ },
+ "Clasifica la conducta de ratas en videos filmados desde arriba y mide la distancia recorrida. Sigue 14 puntos del cuerpo con un modelo de DeepLabCut y describe cada momento con esos puntos, la silueta y una red de imágenes (DINOv2).": {
+  "en": "Classifies the behavior of rats in videos filmed from above and measures the distance moved. It tracks 14 body points with a DeepLabCut model and describes each moment with those points, the silhouette and an image network (DINOv2).",
+  "pt": "Classifica o comportamento de ratos em vídeos filmados de cima e mede a distância percorrida. Segue 14 pontos do corpo com um modelo do DeepLabCut e descreve cada momento com esses pontos, a silhueta e uma rede de imagens (DINOv2)."
+ },
+ "Autores": {
+  "en": "Authors",
+  "pt": "Autores"
+ },
+ "Enlaces": {
+  "en": "Links",
+  "pt": "Links"
+ },
+ "Sitio web y manual": {
+  "en": "Website and manual",
+  "pt": "Site e manual"
+ },
+ "Código en GitHub": {
+  "en": "Code on GitHub",
+  "pt": "Código no GitHub"
+ },
+ "Versiones e instaladores": {
+  "en": "Versions and installers",
+  "pt": "Versões e instaladores"
+ },
+ "Informar de un problema": {
+  "en": "Report a problem",
+  "pt": "Relatar um problema"
+ },
+ "Desarrollo del modelo": {
+  "en": "Development of the model",
+  "pt": "Desenvolvimento do modelo"
+ },
+ "Cómo citar": {
+  "en": "How to cite",
+  "pt": "Como citar"
+ },
+ "Copiada": {
+  "en": "Copied",
+  "pt": "Copiada"
+ },
+ "Escoja los videos": {
+  "en": "Choose the videos",
+  "pt": "Escolha os vídeos"
+ },
+ "El número de minutos no es válido.": {
+  "en": "The number of minutes is not valid.",
+  "pt": "O número de minutos não é válido."
+ },
+ "Cargando los modelos...": {
+  "en": "Loading the models...",
+  "pt": "Carregando os modelos..."
+ },
+ "Cancelado (los videos ya terminados quedaron guardados).": {
+  "en": "Cancelled (the videos already finished were saved).",
+  "pt": "Cancelado (os vídeos já terminados foram salvos)."
+ },
+ "Hay un análisis en curso. ¿Desea salir de todas formas?": {
+  "en": "An analysis is running. Quit anyway?",
+  "pt": "Há uma análise em andamento. Deseja sair mesmo assim?"
+ },
+ "Caja: las 4 esquinas del piso de la arena": {
+  "en": "Box: the 4 corners of the arena floor",
+  "pt": "Caixa: os 4 cantos do piso da arena"
+ },
+ "Línea de largo conocido": {
+  "en": "Line of known length",
+  "pt": "Linha de comprimento conhecido"
+ },
+ "Borrar los puntos": {
+  "en": "Clear the points",
+  "pt": "Apagar os pontos"
+ },
+ "Agregar archivos...": {
+  "en": "Add files...",
+  "pt": "Adicionar arquivos..."
+ },
+ "Agregar carpeta...": {
+  "en": "Add folder...",
+  "pt": "Adicionar pasta..."
+ },
+ "Quitar todos": {
+  "en": "Remove all",
+  "pt": "Remover todos"
+ },
+ "Quitar seleccionados": {
+  "en": "Remove selected",
+  "pt": "Remover selecionados"
+ },
+ "El modelo se entrenó con ratas blancas sobre un piso oscuro, filmadas desde arriba a 30 cuadros por segundo. Los videos con otra velocidad o tamaño se convierten al analizarlos; otras condiciones (ratas oscuras, piso claro, cámara inclinada) no se han probado.": {
+  "en": "The model was trained with white rats on a dark floor, filmed from above at 30 frames per second. Videos with another frame rate or size are converted when analyzed; other conditions (dark rats, light floor, tilted camera) have not been tested.",
+  "pt": "O modelo foi treinado com ratos brancos sobre um piso escuro, filmados de cima a 30 quadros por segundo. Vídeos com outra velocidade ou tamanho são convertidos ao analisá-los; outras condições (ratos escuros, piso claro, câmera inclinada) não foram testadas."
+ },
+ "Escoger...": {
+  "en": "Choose...",
+  "pt": "Escolher..."
+ },
+ "Resumen por intervalos de ": {
+  "en": "Summary in bins of ",
+  "pt": "Resumo em intervalos de "
+ },
+ " minutos": {
+  "en": " minutes",
+  "pt": " minutos"
+ },
+ "Formato de las tablas": {
+  "en": "Table format",
+  "pt": "Formato das tabelas"
+ },
+ "Analizar solo los primeros ": {
+  "en": "Analyze only the first ",
+  "pt": "Analisar apenas os primeiros "
+ },
+ " minutos (0 = todo el video)": {
+  "en": " minutes (0 = the whole video)",
+  "pt": " minutos (0 = o vídeo inteiro)"
+ },
+ "Guardar los puntos del cuerpo (formato de DeepLabCut)": {
+  "en": "Save the body points (DeepLabCut format)",
+  "pt": "Salvar os pontos do corpo (formato do DeepLabCut)"
+ },
+ "Modelo de puntos del cuerpo y primera versión del clasificador: desarrollados en el laboratorio por Laura Montes.": {
+  "en": "Body-point model and first version of the classifier: developed in the lab by Laura Montes.",
+  "pt": "Modelo de pontos do corpo e primeira versão do classificador: desenvolvidos no laboratório por Laura Montes."
+ },
+ "Cerrar": {
+  "en": "Close",
+  "pt": "Fechar"
+ },
+ "Calibrado con {v}: {d}.": {
+  "en": "Calibrated with {v}: {d}.",
+  "pt": "Calibrado com {v}: {d}."
+ },
+ "Falta calibrar: presione \"Calibrar...\".": {
+  "en": "Not calibrated yet: press \"Calibrate...\".",
+  "pt": "Ainda não calibrado: pressione \"Calibrar...\"."
+ },
+ "{n} de {t} videos calibrados.": {
+  "en": "{n} of {t} videos calibrated.",
+  "pt": "{n} de {t} vídeos calibrados."
+ },
+ "Estos videos no se pueden analizar y no se agregaron:": {
+  "en": "These videos cannot be analyzed and were not added:",
+  "pt": "Estes vídeos não podem ser analisados e não foram adicionados:"
+ },
+ "{n} videos no son de 852 × 480 píxeles, así que no son de la cámara del laboratorio de entrenamiento y la calibración de esa arena no les sirve.\n\n¿Analizar de todos modos?": {
+  "en": "{n} videos are not 852 × 480 pixels, so they are not from the camera of the training lab and the calibration of that arena does not apply to them.\n\nAnalyze anyway?",
+  "pt": "{n} vídeos não são de 852 × 480 pixels, então não são da câmera do laboratório de treinamento e a calibração dessa arena não serve para eles.\n\nAnalisar mesmo assim?"
+ },
+ "Resultados en:": {
+  "en": "Results in:",
+  "pt": "Resultados em:"
+ },
+ "Cancelado.": {
+  "en": "Cancelled.",
+  "pt": "Cancelado."
+ },
+ "Saltar este video": {
+  "en": "Skip this video",
+  "pt": "Pular este vídeo"
+ },
+ "Ancho (cm)": {
+  "en": "Width (cm)",
+  "pt": "Largura (cm)"
+ },
+ "Alto (cm)": {
+  "en": "Height (cm)",
+  "pt": "Altura (cm)"
+ },
+ "Largo (cm)": {
+  "en": "Length (cm)",
+  "pt": "Comprimento (cm)"
+ },
+ "Videos": {
+  "en": "Videos",
+  "pt": "Vídeos"
+ },
+ "Todos": {
+  "en": "All",
+  "pt": "Todos"
+ },
+ "Calibrar...": {
+  "en": "Calibrate...",
+  "pt": "Calibrar..."
+ },
+ "Centro de Investigación en Neurociencias, Universidad de Costa Rica": {
+  "en": "Neuroscience Research Center (CIN), University of Costa Rica",
+  "pt": "Centro de Pesquisa em Neurociências (CIN), Universidade da Costa Rica"
+ },
+ "Los videos sin calibrar se miden en píxeles.": {
+  "en": "Videos without a calibration are measured in pixels.",
+  "pt": "Os vídeos sem calibração são medidos em pixels."
+ },
+ "(faltan unos {t} min)": {
+  "en": "(about {t} min left)",
+  "pt": "(faltam uns {t} min)"
+ },
+ "(faltan unos {t} s)": {
+  "en": "(about {t} s left)",
+  "pt": "(faltam uns {t} s)"
+ }
+}

@@ -1,0 +1,10 @@
+models/
+app/models/
+app/build/
+app/dist/
+app/instalador/
+__pycache__/
+*.pyc
+website/_site/
+website/.quarto/
+*.zip

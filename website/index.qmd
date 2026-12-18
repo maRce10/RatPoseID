@@ -1,0 +1,141 @@
+---
+title: "RatPoseID"
+subtitle: "Rat behavior and distance moved from top-view videos"
+toc: true
+---
+
+::: hero
+![](figures/logo.png){width=380px fig-alt="RatPoseID logo: a rat seen from above with its tracked body points"}
+
+**RatPoseID** is a free program for Windows, Mac and Ubuntu that watches videos of a rat filmed from above and tells you,
+moment by moment, what it is doing: **walking, grooming, standing still, rearing or resting**. It also measures **how far the
+rat moved**. You do not need to know programming, and the program works offline once it is installed.
+:::
+
+![The program window. The interface is available in English, Spanish and Portuguese.](figures/interface.png){width=85%}
+
+## What it does
+
+| Behavior | What it looks like |
+|---|---|
+| **Locomotion** | the rat walks or runs from one place to another |
+| **Grooming** | the rat cleans its face or body with its paws or mouth |
+| **Immobility** | the rat is still, upright and alert (not lying down) |
+| **Rearing** | the rat stands on its hind legs |
+| **Resting** | the rat is lying down, as if to sleep |
+
+For each video you get (Excel or CSV):
+
+- **Summary:** seconds and percent of the time spent on each behavior, number of episodes of each behavior, and distance moved.
+- **By interval** (one minute by default): the same for each interval, to see how behavior changes along the session.
+- **Timeline:** the behavior every 1/6 of a second, with the probability of each behavior, and the list of episodes.
+- Optionally, the **14 tracked body points** in every frame, in the format of DeepLabCut.
+
+**How well does it work?** In rats it had never seen, the program agrees with a trained observer about as well as a second
+trained observer does for locomotion, immobility, rearing and resting. Grooming is harder: the program finds about 7 of every 10
+seconds of grooming. Details in [Performance](performance.qmd).
+
+::: {.callout-warning}
+## The kind of video it was trained with
+White rats, filmed from above, in an arena with a **dark floor**, at 30 frames per second. Videos with another frame rate or
+size are converted when they are analysed. Other conditions (dark rats, a light floor, a tilted camera, several rats) have not
+been tested, and the results may be wrong.
+:::
+
+## Download
+
+| Your computer | Installer |
+|---|---|
+| **Windows** 10 or 11 (64-bit) | [⬇ RatPoseID_instalador.exe](https://github.com/maRce10/RatPoseID/releases/latest/download/RatPoseID_instalador.exe) |
+| **Mac** with an Apple chip (M1 or later) | [⬇ RatPoseID_mac_apple_silicon.dmg](https://github.com/maRce10/RatPoseID/releases/latest/download/RatPoseID_mac_apple_silicon.dmg) |
+| **Mac** with an Intel processor | [⬇ RatPoseID_mac_intel.dmg](https://github.com/maRce10/RatPoseID/releases/latest/download/RatPoseID_mac_intel.dmg) |
+| **Ubuntu** 22.04 or later (64-bit) | [⬇ RatPoseID_ubuntu_amd64.deb](https://github.com/maRce10/RatPoseID/releases/latest/download/RatPoseID_ubuntu_amd64.deb) |
+
+These links always download the latest version. Older versions and release notes are on the
+[releases page](https://github.com/maRce10/RatPoseID/releases). You do not need a GitHub account.
+To know which Mac you have, open the Apple menu → **About This Mac**: it says *Chip: Apple M…* or *Processor: Intel*.
+
+**Requirements:** about 2 GB of free disk space and 8 GB of RAM. Python is **not** needed, and neither is a graphics card:
+the program runs on the processor. Analysing video takes time: see [Running time](runtime.qmd).
+
+## Installation
+
+::: {.callout-note}
+## Why does my computer warn me?
+The installers are not digitally signed (signing certificates are expensive for a free academic tool), so your browser,
+Windows or macOS will show warnings the first time. The steps below show how to get past them.
+:::
+
+::: {.panel-tabset}
+
+### Windows
+
+[1]{.step-number} **Keep the download.** Your browser may say the file "is not commonly downloaded" or "could be dangerous".
+
+- *Edge*: hover over the download → **⋯** → **Keep** → **Show more** → **Keep anyway**.
+- *Chrome*: **Download anyway** (or **Keep**).
+
+[2]{.step-number} **Run the installer.** Double-click `RatPoseID_instalador.exe`. If a blue window says
+**"Windows protected your PC"**, click **More info** and then **Run anyway**.
+
+[3]{.step-number} **Install only for you.** If it asks who to install it for, choose **Install for me only**.
+This does not need an administrator password.
+
+[4]{.step-number} **Finish.** Accept the suggested folder, tick **Create a desktop shortcut** if you want one, press
+**Install** and then **Finish**.
+
+[5]{.step-number} **Open it** from the Start menu or the desktop.
+
+**Uninstall:** *Settings → Apps → RatPoseID → Uninstall*.
+
+### Mac
+
+[1]{.step-number} **Open the download** (the `.dmg` file) and drag **RatPoseID** onto the **Applications** folder.
+
+[2]{.step-number} **Open RatPoseID** from Applications. The first time, macOS says that it cannot check the program. Press **Done**
+(not *Move to Trash*).
+
+[3]{.step-number} Go to *System Settings → Privacy & Security*, scroll down to the message about RatPoseID and press
+**Open Anyway**. macOS asks for your password and opens the program. This is needed only once.
+
+If macOS says instead that RatPoseID "is damaged", open the **Terminal** program, paste this line, press Enter and open RatPoseID again:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/RatPoseID.app
+```
+
+**Uninstall:** drag RatPoseID from Applications to the Trash.
+
+### Ubuntu
+
+[1]{.step-number} **Install the package.** Open a terminal in the folder of the download and run:
+
+```bash
+sudo apt install ./RatPoseID_ubuntu_amd64.deb
+```
+
+[2]{.step-number} **Open RatPoseID** from the applications menu, or with the command `ratposeid`.
+
+**Uninstall:** `sudo apt remove ratposeid`.
+
+:::
+
+The first time, the program can take up to a minute to open. To try it, analyse a short video with **Analyze only the first 1
+minutes** (see [How to use it](usage.qmd)).
+
+### If something goes wrong
+
+| Problem | What to do |
+|---|---|
+| The antivirus deletes or blocks the installer (Windows) | A common false alarm with packaged Python programs. Restore the file from the antivirus quarantine or ask your IT staff to allow it. |
+| A download link gives "404" | Try again in some minutes, or open the [releases page](https://github.com/maRce10/RatPoseID/releases). |
+| A video is not added to the list | The program cannot read it. Convert it to MP4 (for example with the free program HandBrake) and add it again. |
+
+## About
+
+RatPoseID was developed at the Centro de Investigación en Neurociencias (Neuroscience Research Center) of the Universidad de
+Costa Rica. The body-point model and the first version of the classifier were developed in the lab by Laura Montes. The source
+code is in the [GitHub repository](https://github.com/maRce10/RatPoseID).
+
+The research behind the program (labelled videos and comparison of many models) has its own site:
+[Rat behavior classification](https://marce10.github.io/rat_behavior_classification/).

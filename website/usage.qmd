@@ -1,0 +1,78 @@
+---
+title: "How to use it"
+toc: true
+---
+
+The window has four numbered sections, filled from top to bottom, and the **Analyze** button.
+
+![](figures/interface.png){width=85%}
+
+## 1. Videos
+
+Press **Add files...** or **Add folder...** (MP4, AVI, MOV, MKV and other common formats). Each video is checked when it is
+added; the list shows its length and, if needed, a note such as *60.0 frames/s, analyzed at 30*: the program converts videos
+with another frame rate or size while it analyses them (the original files are never changed). Videos that cannot be read are
+not added, and the program says why.
+
+Each video should show **one rat, filmed from above**, for the whole video.
+
+## 2. Results folder
+
+The folder where the tables are saved. If it already has results, files with the same names are replaced.
+
+## 3. Distance moved
+
+The distance is the length of the path of the centre of the rat (the middle of its spine), measured six times per second.
+To give it in centimeters, the program needs to know how many pixels make a centimeter:
+
+| Option | When to use it |
+|---|---|
+| **In pixels (not calibrated)** | To compare videos filmed with the same camera, at the same height. |
+| **Arena of the lab that filmed the training videos** | Only for videos of that arena and camera (50 × 50 cm floor, 852 × 480 pixels). |
+| **Calibrate once for all videos** | Your own arena, with the camera in the same place in all videos. |
+| **Calibrate each video separately** | The camera moved or zoomed between videos. |
+
+**Calibrate...** opens a frame of the video. Choose:
+
+- **Box**: click the **four corners of the arena floor**, in order: top left, top right, bottom right, bottom left, and type
+  the width and height of the floor in cm. This also corrects for a camera that is not exactly above the arena, so it is the
+  best option when the four corners are visible.
+- **Line**: click the two ends of something of known length **at floor level** (for example, one side of the floor) and type
+  its length in cm.
+
+Mark the **floor**, not the top of the walls: seen from above, the top of the walls looks bigger than the floor, and the rat
+walks on the floor. Right click removes the last point. When calibrating each video, **Use the points of the previous video**
+repeats the last points (handy when the camera barely moved), and **Skip this video** leaves it in pixels.
+The calibration is saved in the results folder (`calibration.json`).
+
+## 4. Options
+
+- **Summary in bins of ... minutes**: length of the intervals of the `by_bin` table (1 minute by default).
+- **Table format**: Excel or CSV.
+- **Analyze only the first ... minutes**: to try the program, or to analyse the same part of every video (0 = the whole video).
+- **Save the body points**: a table with the 14 tracked points of every frame, in the format of DeepLabCut, for other analyses.
+
+## Analyze
+
+Press **Analyze**. The bar shows the progress and an estimate of the time left. Each video goes through two steps: the body
+points (about half of the time) and the images and behaviors. **Cancel** stops the analysis; the videos already finished keep
+their results.
+
+## The results
+
+| File | Content |
+|---|---|
+| `summary` | One row per video: `analyzed_min`; for each behavior `<behavior>_s` (seconds), `<behavior>_pct` (percent of the time) and `<behavior>_episodes`; `distance_cm` and `cm_per_min` (or `_px` without calibration); `frames_with_tracking` (share of frames where the spine was tracked reliably; low values mean the rat was often hidden or out of view). |
+| `by_bin` | The same in intervals: seconds of each behavior and distance in each interval. |
+| `per_video/<video>_timeline.csv` | The behavior of every 1/6 s (`start_s`, `end_s`, `behavior`) and the probability of each behavior. |
+| `per_video/<video>_episodes.csv` | Every episode: behavior, start, end and duration in seconds. An episode is a continuous stretch of the same behavior. |
+| `per_video/<video>_points.csv` | (optional) The 14 body points (x, y in pixels of the original video, and likelihood). |
+| `about_these_results.txt` | A short explanation of the files. |
+
+All files are in English, whatever the language of the program.
+
+::: {.callout-tip}
+## Checking the results
+The timeline can be compared with the video to check doubtful parts. Grooming deserves a check when it matters: the program
+misses some short grooming bouts (see [Performance](performance.qmd)).
+:::

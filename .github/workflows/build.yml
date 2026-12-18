@@ -1,0 +1,132 @@
+# Builds the RatPoseID installers for Windows, macOS (Apple silicon and Intel) and Ubuntu on GitHub runners.
+# The models are too large for the repository: they are downloaded from the release "models-v1" (models.zip).
+# Each program is tested after it is built (window in three languages and the analysis of a short synthetic video).
+# On master, when all of them pass, they are published in the release v<VERSION> (version in app/ratposeid_gui.py and app/setup.iss).
+# Pushes to the branch build-test build and test everything without publishing.
+name: build-installers
+on:
+  workflow_dispatch:
+  push:
+    branches: [master, build-test]
+    paths: ["app/**", "!app/captura_interfaz.png", "engine/**", ".github/workflows/build.yml", ".github/release_notes.md"]
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+defaults:
+  run:
+    shell: bash
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-latest, file: RatPoseID_instalador.exe, ort: "onnxruntime"}
+          - {os: macos-15, file: RatPoseID_mac_apple_silicon.dmg, ort: "onnxruntime"}
+          - {os: macos-15-intel, file: RatPoseID_mac_intel.dmg, ort: "onnxruntime==1.19.2"}
+          - {os: ubuntu-22.04, file: RatPoseID_ubuntu_amd64.deb, ort: "onnxruntime"}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check translations and version
+        run: |
+          export PYTHONUTF8=1
+          python tests/check_translations.py
+          v=$(sed -n 's/^VERSION = "\(.*\)".*/\1/p' app/ratposeid_gui.py | tr -d '\r'); grep -q "^AppVersion=$v" app/setup.iss
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+      - name: Models
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download models-v1 --pattern models.zip --dir . && mkdir -p app/models && unzip -q models.zip -d app/models && ls -la app/models
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install "${{ matrix.ort }}" "scikit-learn==1.6.1" numpy scipy "pandas<3" opencv-python-headless openpyxl pillow joblib pyinstaller
+      - name: Build program (PyInstaller)
+        working-directory: app
+        run: python -m PyInstaller ratposeid_gui.spec --noconfirm --clean
+      - name: Test the program
+        working-directory: app
+        run: |
+          case "$RUNNER_OS" in
+            Windows) dist/RatPoseID/RatPoseID.exe --selftest selftest.txt || true ;;
+            macOS) dist/RatPoseID.app/Contents/MacOS/RatPoseID --selftest selftest.txt || true ;;
+            Linux) sudo apt-get update -q; sudo apt-get install -yq xvfb; xvfb-run -a dist/RatPoseID/RatPoseID --selftest selftest.txt || true ;;
+          esac
+          cat selftest.txt; grep -q '^OK' selftest.txt
+      - name: Windows installer (Inno Setup)
+        if: runner.os == 'Windows'
+        working-directory: app
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" setup.iss
+          Copy-Item instalador\${{ matrix.file }} ..\${{ matrix.file }}
+      - name: Test the Windows installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Start-Process .\${{ matrix.file }} -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/CURRENTUSER","/TASKS=desktopicon" -Wait
+          $apps = Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*" | Where-Object { $_.DisplayName -match "RatPoseID" }
+          if (@($apps).Count -ne 1) { throw "RatPoseID was not installed" }
+          Start-Process "$($apps.InstallLocation)RatPoseID.exe" -ArgumentList "--selftest","$pwd\st.txt" -Wait
+          Get-Content st.txt; if (-not (Select-String -Path st.txt -Pattern '^OK' -Quiet)) { throw "the installed program failed" }
+      - name: macOS disk image
+        if: runner.os == 'macOS'
+        working-directory: app
+        run: |
+          mkdir dmg; cp -R dist/RatPoseID.app dmg/; ln -s /Applications dmg/Applications
+          codesign --verify --deep dmg/RatPoseID.app && echo "signature (ad hoc) ok"
+          for i in 1 2 3 4 5; do hdiutil create -volname RatPoseID -srcfolder dmg -ov -format UDZO ../${{ matrix.file }} && break; sleep 10; done
+          hdiutil attach ../${{ matrix.file }} -mountpoint /tmp/rp -nobrowse; /tmp/rp/RatPoseID.app/Contents/MacOS/RatPoseID --selftest /tmp/st.txt || true; cat /tmp/st.txt; hdiutil detach /tmp/rp; grep -q '^OK' /tmp/st.txt
+      - name: Ubuntu package
+        if: runner.os == 'Linux'
+        working-directory: app
+        run: |
+          ./build_deb.sh "$VERSION" ../${{ matrix.file }}
+          sudo apt-get install -yq ../${{ matrix.file }}; cd /tmp; xvfb-run -a ratposeid --selftest /tmp/st.txt || true; cat /tmp/st.txt; grep -q '^OK' /tmp/st.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.file }}
+          path: ${{ matrix.file }}
+          retention-days: 14
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Version
+        id: ver
+        run: |
+          v=$(sed -n 's/^VERSION = "\(.*\)".*/\1/p' app/ratposeid_gui.py); echo "version=$v" >> "$GITHUB_OUTPUT"; ls -la out
+      - name: Update the published release
+        id: upd
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ steps.ver.outputs.version }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" out/* --clobber; echo "done=yes" >> "$GITHUB_OUTPUT"
+            gh release edit "$TAG" --notes-file .github/release_notes.md || echo "::warning::the installers were replaced, but not the release notes"
+          fi
+      - name: Publish GitHub Release (new version)
+        if: steps.upd.outputs.done != 'yes'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: RatPoseID ${{ steps.ver.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          files: out/*
+          body_path: .github/release_notes.md

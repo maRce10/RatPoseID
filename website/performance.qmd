@@ -1,0 +1,61 @@
+---
+title: "Performance"
+toc: true
+---
+
+All numbers below come from **cross-validation by rat**: the model was trained 14 times, each time leaving out all the clips
+of one rat, and tested on the rat it had not seen. This is how the program will be used, on new animals. The model in the
+program is trained with all the rats, so it should do at least as well. A second trained observer labelled 45 of the clips;
+the same measures for that person show how far two people agree.
+
+## Moment by moment
+
+Agreement with the reference observer for each 1/6 s (F1: 1 is perfect agreement; it balances behaviors the model marks that
+were not there and behaviors it misses):
+
+| Behavior | Model | Second person |
+|---|---|---|
+| Locomotion | 0.75 | 0.78 |
+| Grooming | 0.70 | 0.93 |
+| Immobility | 0.78 | 0.83 |
+| Rearing | 0.90 | 0.95 |
+| Resting | 0.92 | 0.86 |
+| **Mean** | **0.81** | **0.87** |
+
+Overall, 85 % of the moments get the same behavior as the reference observer.
+
+## Time spent on each behavior
+
+Seconds of each behavior per clip, model against reference (clips of about 1 min). Concordance is 1 when the seconds are exactly
+the same in every clip.
+
+| Behavior | Concordance, model | Concordance, second person | Average difference, model |
+|---|---|---|---|
+| Locomotion | 0.88 | 0.92 | −0.5 s |
+| Grooming | 0.86 | 0.98 | −0.2 s (7 % of grooming time) |
+| Immobility | 0.91 | 0.88 | −0.7 s |
+| Rearing | 0.96 | 0.98 | +0.5 s |
+| Resting | 0.99 | 0.95 | +0.9 s |
+
+## Episodes
+
+An episode is a continuous stretch of the same behavior. Share of the reference's episodes that the model also found
+(an episode counts as found when the model's episode overlaps it by at least half):
+
+| Behavior | Model | Second person |
+|---|---|---|
+| Locomotion | 70 % | 69 % |
+| Grooming | 62 % | 91 % |
+| Immobility | 56 % | 77 % |
+| Rearing | 84 % | 93 % |
+| Resting | 66 % | 64 % |
+
+## What it can be used for
+
+- **Time spent** on locomotion, immobility, rearing and resting: ready, at about the level of a second person.
+- **Number of episodes** of locomotion and rearing: usable. Of immobility and resting: uncertain, also between people.
+- **Grooming**: total grooming time is about right on average, but the program misses some short bouts, and in about 1 of every
+  5 clips with grooming it found none. Check grooming results by eye when they matter.
+- **Distance moved**: follows the time a person marked as locomotion (correlation 0.77 across clips).
+
+These results apply to videos like those of training: white rats on a dark floor, filmed from above.

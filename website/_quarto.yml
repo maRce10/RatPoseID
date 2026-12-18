@@ -1,0 +1,49 @@
+project:
+  type: website
+  output-dir: _site
+
+
+execute:
+  echo: false
+  warning: false
+  message: false
+
+website:
+  title: "RatPoseID"
+  description: "Rat behavior and distance moved from top-view videos"
+  site-url: https://marce10.github.io/RatPoseID/
+  favicon: figures/icon.png
+  repo-url: https://github.com/maRce10/RatPoseID
+  page-navigation: true
+  navbar:
+    logo: figures/icon.png
+    logo-alt: "RatPoseID"
+    background: "#ffffff"
+    foreground: "#408AB4"
+    left:
+      - href: index.qmd
+        text: Home
+      - href: usage.qmd
+        text: How to use it
+      - href: model.qmd
+        text: The model
+      - href: performance.qmd
+        text: Performance
+      - href: runtime.qmd
+        text: Running time
+    right:
+      - icon: github
+        href: https://github.com/maRce10/RatPoseID
+        aria-label: GitHub repository
+  page-footer:
+    center: "Centro de Investigación en Neurociencias, Universidad de Costa Rica"
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    fig-align: center
+    code-copy: true
+    fig-dpi: 300

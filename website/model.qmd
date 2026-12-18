@@ -1,0 +1,54 @@
+---
+title: "The model"
+toc: true
+---
+
+RatPoseID analyses each video in four steps.
+
+```{mermaid}
+flowchart LR
+  V[Video] --> P[Body points<br/>14 per frame]
+  V --> I[Images of the rat<br/>and of its movement]
+  P --> W[Description of each<br/>1.5-s window, every 1/6 s]
+  I --> W
+  W --> T[Decision trees:<br/>probability of each behavior]
+  T --> S[Smoothing:<br/>sequence of behaviors]
+  P --> D[Distance moved]
+```
+
+## 1. Body points
+
+A DeepLabCut model (ResNet-50) trained in the lab finds 14 points in every frame: nose, both ears, three points along the spine,
+four hips, the base of the tail and three points along the tail. It was converted to the ONNX format so that the program does
+not need DeepLabCut or TensorFlow; on the same video it gives the same points as DeepLabCut (differences below 0.0001 pixels).
+The points then go through the same median filter as DeepLabCut's "filtered" output.
+
+## 2. Description of each moment
+
+Every 1/6 of a second, a window of 1.5 s (45 frames) is described with:
+
+- **Posture and movement** from the body points: distances between points, angles, speed of each part of the body, how
+  stretched the body is, and the same measures summarised over the surrounding seconds (up to 10 s), because what the rat
+  did just before and after helps to tell behaviors apart.
+- **Silhouette**: the outline of the rat (it is white on a dark floor), its size and shape, and how many of its pixels change
+  from frame to frame.
+- **An image network** (DINOv2, a network trained by Meta on millions of images without labels) applied to a square around the
+  rat and to an image of its movement. It describes texture and fine movement, such as the paws rubbing the face in grooming.
+
+## 3. Behavior
+
+Decision trees (four HistGradientBoosting models, averaged) give the probability of each behavior in each window. A hidden Markov
+model then chooses the most likely sequence: it knows that behaviors last a while and which changes are common, so it removes
+isolated one-window flickers. Grooming gets extra weight in this step, because the trees tend to under-detect it.
+
+## 4. Distance
+
+The centre of the rat is the mean of the three spine points (only where they were found reliably), with gaps filled and a
+5-frame median filter; the path is measured six times per second, so that small tracking jitter is not counted as movement.
+
+## Training data
+
+The model was trained with 70 clips (from 17 s to 4 min each) of 14 rats, labelled frame by frame by a trained observer,
+about 85 minutes in total. The choice of features and model, and many alternatives that were tried (other image networks,
+video networks, neural networks instead of trees, tuning), are described in the
+[research site](https://marce10.github.io/rat_behavior_classification/).
