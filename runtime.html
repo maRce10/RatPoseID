@@ -131,8 +131,16 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#processor-only" id="toc-processor-only" class="nav-link active" data-scroll-target="#processor-only">Processor only</a></li>
+  <li><a href="#graphics-card" id="toc-graphics-card" class="nav-link" data-scroll-target="#graphics-card">Graphics card</a></li>
+  <li><a href="#tips" id="toc-tips" class="nav-link" data-scroll-target="#tips">Tips</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -156,7 +164,9 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>RatPoseID looks at every frame of the video twice: once to find the body points and once to describe the image of the rat. Both steps use deep neural networks on the processor, so analysing video is <strong>much slower than watching it</strong>.</p>
+<p>RatPoseID reads each frame of the video once and passes it through two deep neural networks: one finds the body points and the other describes the image of the rat. Without a graphics card this is <strong>much slower than watching the video</strong>.</p>
+<section id="processor-only" class="level2">
+<h2 class="anchored" data-anchor-id="processor-only">Processor only</h2>
 <p>Measured on a desktop computer with an Intel Core i9-13900K processor, for one minute of video (30 frames per second):</p>
 <table class="caption-top table">
 <thead>
@@ -207,11 +217,20 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+<p>These times were measured before the program read each video only once, which makes it somewhat faster.</p>
+</section>
+<section id="graphics-card" class="level2">
+<h2 class="anchored" data-anchor-id="graphics-card">Graphics card</h2>
+<p>With an NVIDIA graphics card (Ubuntu package <code>RatPoseID_ubuntu_amd64_nvidia.deb</code>), the same desktop computer with an NVIDIA RTX A5000 analysed one minute of video in <strong>about half a minute</strong>, even while the processor was busy with other work: more than ten times faster than the processor alone. The behaviors are the same as on the processor (the body points differ by thousandths of a pixel).</p>
+<p>On Windows the program also tries the graphics card (any brand, through DirectML): it measures both when it starts and uses the faster one. On a Mac it uses the processor. The log in the program says which one is used, and the option <strong>Use the graphics card…</strong> can turn it off.</p>
+</section>
+<section id="tips" class="level2">
+<h2 class="anchored" data-anchor-id="tips">Tips</h2>
 <p>The bar in the program shows an estimate of the time left after the first minute. Long analyses can be left running overnight; videos already finished keep their results if the analysis is cancelled. To try the program first, use <strong>Analyze only the first 1 minutes</strong>.</p>
 <p>Videos at more than 30 frames per second or larger than 480 pixels high are converted while they are analysed: this adds a little time to read them, but the analysis itself takes the same time.</p>
-<p>The program does not use a graphics card yet.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

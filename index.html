@@ -298,10 +298,14 @@ The kind of video it was trained with
 <td><strong>Ubuntu</strong> 22.04 or later (64-bit)</td>
 <td><a href="https://github.com/maRce10/RatPoseID/releases/latest/download/RatPoseID_ubuntu_amd64.deb">⬇ RatPoseID_ubuntu_amd64.deb</a></td>
 </tr>
+<tr class="odd">
+<td><strong>Ubuntu</strong> with an NVIDIA graphics card</td>
+<td><a href="https://github.com/maRce10/RatPoseID/releases/latest/download/RatPoseID_ubuntu_amd64_nvidia.deb">⬇ RatPoseID_ubuntu_amd64_nvidia.deb</a> (1.9 GB, much faster)</td>
+</tr>
 </tbody>
 </table>
 <p>These links always download the latest version. Older versions and release notes are on the <a href="https://github.com/maRce10/RatPoseID/releases">releases page</a>. You do not need a GitHub account. To know which Mac you have, open the Apple menu → <strong>About This Mac</strong>: it says <em>Chip: Apple M…</em> or <em>Processor: Intel</em>.</p>
-<p><strong>Requirements:</strong> about 2 GB of free disk space and 8 GB of RAM. Python is <strong>not</strong> needed, and neither is a graphics card: the program runs on the processor. Analysing video takes time: see <a href="./runtime.html">Running time</a>.</p>
+<p><strong>Requirements:</strong> about 2 GB of free disk space (5 GB for the NVIDIA package) and 8 GB of RAM. Python is <strong>not</strong> needed. A graphics card is not needed either, but it makes the analysis much faster: the Windows installer uses one when it helps, and on Ubuntu the NVIDIA package uses an NVIDIA card (driver 525 or later). On a Mac the program runs on the processor. See <a href="./runtime.html">Running time</a>.</p>
 </section>
 <section id="installation" class="level2">
 <h2 class="anchored" data-anchor-id="installation">Installation</h2>
@@ -344,6 +348,7 @@ Why does my computer warn me?
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <p><span class="step-number">1</span> <strong>Install the package.</strong> Open a terminal in the folder of the download and run:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./RatPoseID_ubuntu_amd64.deb</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>With the NVIDIA package, use <code>./RatPoseID_ubuntu_amd64_nvidia.deb</code> instead (installing one replaces the other).</p>
 <p><span class="step-number">2</span> <strong>Open RatPoseID</strong> from the applications menu, or with the command <code>ratposeid</code>.</p>
 <p><strong>Uninstall:</strong> <code>sudo apt remove ratposeid</code>.</p>
 </div>
