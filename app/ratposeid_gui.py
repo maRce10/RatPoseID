@@ -27,6 +27,8 @@ if getattr(sys, "frozen", False) and sys.platform == "darwin":
     for _so in glob.glob(os.path.join(BASE, "cv2", "cv2*.so")) + glob.glob(os.path.join(BASE, "..", "Resources", "cv2", "cv2*.so")):
         _spec = importlib.util.spec_from_file_location("cv2", _so); _m = importlib.util.module_from_spec(_spec)
         sys.modules["cv2"] = _m; _spec.loader.exec_module(_m); break
+import faulthandler
+if sys.stderr is not None: faulthandler.enable()     # a crash inside a library prints where it happened
 import i18n
 from i18n import tr, LANGS
 TABLE_FORMATS = {"Excel (.xlsx)": "xlsx", "CSV (.csv)": "csv"}

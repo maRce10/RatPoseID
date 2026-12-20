@@ -17,6 +17,15 @@ def _speed(sess, probe, reps=1):
     return (time.perf_counter() - t) / reps
 
 
+def _nvidia_driver():
+    """True if the NVIDIA driver library can be loaded (without it the CUDA libraries are not even tried)"""
+    import ctypes, sys
+    for name in (["nvcuda.dll"] if sys.platform == "win32" else ["libcuda.so.1", "libcuda.so"]):
+        try: ctypes.CDLL(name); return True
+        except OSError: pass
+    return False
+
+
 def session(path, threads=0, probe=None, device="auto"):
     """ONNX Runtime session: on a graphics card (NVIDIA with CUDA, or any card with DirectML on Windows) when this ONNX Runtime
     supports one and, with DirectML, if probe (an input dict) is given, the card is faster than the processor on it (DirectML also
@@ -27,6 +36,7 @@ def session(path, threads=0, probe=None, device="auto"):
     if threads: o.intra_op_num_threads = threads
     cpu = lambda: ort.InferenceSession(path, o, providers=["CPUExecutionProvider"])
     gpu = [p for p in GPU_NAMES if p in ort.get_available_providers()] if device == "auto" else []
+    if gpu and gpu[0] == "CUDAExecutionProvider" and not _nvidia_driver(): gpu = []
     if not gpu: return cpu()
     if hasattr(ort, "preload_dlls"):
         try: ort.preload_dlls()                   # CUDA and cuDNN libraries installed with pip (nvidia-* packages), if any
