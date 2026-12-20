@@ -3,8 +3,10 @@ title: "Running time"
 toc: true
 ---
 
-RatPoseID looks at every frame of the video twice: once to find the body points and once to describe the image of the rat.
-Both steps use deep neural networks on the processor, so analysing video is **much slower than watching it**.
+RatPoseID reads each frame of the video once and passes it through two deep neural networks: one finds the body points and
+the other describes the image of the rat. Without a graphics card this is **much slower than watching the video**.
+
+## Processor only
 
 Measured on a desktop computer with an Intel Core i9-13900K processor, for one minute of video (30 frames per second):
 
@@ -22,11 +24,24 @@ A typical laptop is probably two or three times slower than the 4-core line. As 
 | 10 min | 1–2 h | 3–5 h |
 | 30 min | 3–5 h | 10–15 h |
 
+These times were measured before the program read each video only once, which makes it somewhat faster.
+
+## Graphics card
+
+With an NVIDIA graphics card (Ubuntu package `RatPoseID_ubuntu_amd64_nvidia.deb`), the same desktop computer with an NVIDIA
+RTX A5000 analysed one minute of video in **about half a minute**, even while the processor was busy with other work: more
+than ten times faster than the processor alone. The behaviors are the same as on the processor (the body points differ by
+thousandths of a pixel).
+
+On Windows the program also tries the graphics card (any brand, through DirectML): it measures both when it starts and uses the
+faster one. On a Mac it uses the processor. The log in the program says which one is used, and the option
+**Use the graphics card...** can turn it off.
+
+## Tips
+
 The bar in the program shows an estimate of the time left after the first minute. Long analyses can be left running
 overnight; videos already finished keep their results if the analysis is cancelled. To try the program first, use
 **Analyze only the first 1 minutes**.
 
 Videos at more than 30 frames per second or larger than 480 pixels high are converted while they are analysed: this adds
 a little time to read them, but the analysis itself takes the same time.
-
-The program does not use a graphics card yet.

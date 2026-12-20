@@ -51,11 +51,12 @@ The calibration is saved in the results folder (`calibration.json`).
 - **Table format**: Excel or CSV.
 - **Analyze only the first ... minutes**: to try the program, or to analyse the same part of every video (0 = the whole video).
 - **Save the body points**: a table with the 14 tracked points of every frame, in the format of DeepLabCut, for other analyses.
+- **Use the graphics card if there is one and it is faster than the processor** (on by default): see [Running time](runtime.qmd#graphics-card). Turn it off only if the analysis fails on the graphics card.
 
 ## Analyze
 
-Press **Analyze**. The bar shows the progress and an estimate of the time left. Each video goes through two steps: the body
-points (about half of the time) and the images and behaviors. **Cancel** stops the analysis; the videos already finished keep
+Press **Analyze**. The bar shows the progress and an estimate of the time left, and the log says whether the analysis runs on
+the graphics card or the processor. **Cancel** stops the analysis; the videos already finished keep
 their results.
 
 ## The results

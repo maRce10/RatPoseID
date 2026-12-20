@@ -50,13 +50,16 @@ been tested, and the results may be wrong.
 | **Mac** with an Apple chip (M1 or later) | [⬇ RatPoseID_mac_apple_silicon.dmg](https://github.com/maRce10/RatPoseID/releases/latest/download/RatPoseID_mac_apple_silicon.dmg) |
 | **Mac** with an Intel processor | [⬇ RatPoseID_mac_intel.dmg](https://github.com/maRce10/RatPoseID/releases/latest/download/RatPoseID_mac_intel.dmg) |
 | **Ubuntu** 22.04 or later (64-bit) | [⬇ RatPoseID_ubuntu_amd64.deb](https://github.com/maRce10/RatPoseID/releases/latest/download/RatPoseID_ubuntu_amd64.deb) |
+| **Ubuntu** with an NVIDIA graphics card | [⬇ RatPoseID_ubuntu_amd64_nvidia.deb](https://github.com/maRce10/RatPoseID/releases/latest/download/RatPoseID_ubuntu_amd64_nvidia.deb) (1.9 GB, much faster) |
 
 These links always download the latest version. Older versions and release notes are on the
 [releases page](https://github.com/maRce10/RatPoseID/releases). You do not need a GitHub account.
 To know which Mac you have, open the Apple menu → **About This Mac**: it says *Chip: Apple M…* or *Processor: Intel*.
 
-**Requirements:** about 2 GB of free disk space and 8 GB of RAM. Python is **not** needed, and neither is a graphics card:
-the program runs on the processor. Analysing video takes time: see [Running time](runtime.qmd).
+**Requirements:** about 2 GB of free disk space (5 GB for the NVIDIA package) and 8 GB of RAM. Python is **not** needed.
+A graphics card is not needed either, but it makes the analysis much faster: the Windows installer uses one when it helps,
+and on Ubuntu the NVIDIA package uses an NVIDIA card (driver 525 or later). On a Mac the program runs on the processor.
+See [Running time](runtime.qmd).
 
 ## Installation
 
@@ -113,6 +116,8 @@ xattr -dr com.apple.quarantine /Applications/RatPoseID.app
 ```bash
 sudo apt install ./RatPoseID_ubuntu_amd64.deb
 ```
+
+With the NVIDIA package, use `./RatPoseID_ubuntu_amd64_nvidia.deb` instead (installing one replaces the other).
 
 [2]{.step-number} **Open RatPoseID** from the applications menu, or with the command `ratposeid`.
 
