@@ -32,4 +32,4 @@ Description: Rat behavior classification from top-view videos
  Tracks 14 body points, classifies locomotion, grooming, immobility, rearing and resting, and measures distance moved.
 D
 chmod -R u+rwX,go+rX,go-w "$r"
-dpkg-deb --root-owner-group --build "$r" "$out"
+dpkg-deb -Zxz --root-owner-group --build "$r" "$out"

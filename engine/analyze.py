@@ -102,11 +102,17 @@ def write_table(df, path, fmt):
 
 
 class Engine:
-    def __init__(self, model_dir, threads=0):
-        self.pose = pose.session(os.path.join(model_dir, "pose.onnx"), threads)
-        self.dino = pose.session(os.path.join(model_dir, "dino.onnx"), threads)
+    def __init__(self, model_dir, threads=0, device="auto"):
+        """device: "auto" (graphics card if there is a usable one and it is faster) or "cpu" """
+        rng = np.random.RandomState(0)
+        self.pose = pose.session(os.path.join(model_dir, "pose.onnx"), threads, device=device,
+                                 probe={"image:0": rng.uniform(0, 255, (4, HEIGHT, 852, 3)).astype(np.float32)})
+        self.dino = pose.session(os.path.join(model_dir, "dino.onnx"), threads, device=device,
+                                 probe={"image": rng.randn(16, 3, 224, 224).astype(np.float32)})
         self.model = classify.load_model(os.path.join(model_dir, "behavior.joblib"))
-        self.device = "GPU" if self.pose.get_providers()[0] != "CPUExecutionProvider" else "CPU"
+        self.image_every = int(self.model.get("image_every", 1))   # image network every so many frames (others interpolated)
+        d = {pose.device_name(self.pose), pose.device_name(self.dino)}
+        self.device = d.pop() if len(d) == 1 else "mixed"      # "cuda", "directml", "cpu" or "mixed" (card for one of the two networks)
 
     def video(self, path, max_seconds=None, progress=None, cancel=None):
         """tracks, behaviors and position of one video; progress(fraction, stage)"""
@@ -115,7 +121,7 @@ class Engine:
         P = pose.track(frames(path, n), n, self.pose, progress=lambda i, m: progress and progress(.5 * i / m, "points"), cancel=cancel)
         if P is None: raise Cancelled()
         n = len(P); P = pose.median_filter(P)
-        S, Z = vision.video_pass(frames(path, n), P, self.dino, progress=lambda i, m: progress and progress(.5 + .5 * i / m, "images"), cancel=cancel)
+        S, Z = vision.video_pass(frames(path, n), P, self.dino, every=self.image_every, progress=lambda i, m: progress and progress(.5 + .5 * i / m, "images"), cancel=cancel)
         if S is None: raise Cancelled()
         s, X = classify.windows(P, S, Z, self.model); p, y = classify.predict(X, self.model)
         return dict(P=P, starts=s, prob=p, y=y, n=n, scale=scale, info=info)
@@ -144,11 +150,12 @@ def summarize(name, r, cal, bin_s):
 
 
 def analyze(videos, out_dir, model_dir, calibration=None, bin_s=60, max_seconds=None, table_format="xlsx", save_points=False,
-            progress=None, cancel=None, engine=None):
+            progress=None, cancel=None, engine=None, device="auto"):
     """videos: list of paths. calibration: None (distance in pixels), a dict (one for all videos) or {video path: dict}.
     progress(i, n, message) with i/n the overall fraction. Returns a dict with what was done."""
     os.makedirs(os.path.join(out_dir, "per_video"), exist_ok=True)
-    t0 = time.time(); eng = engine or Engine(model_dir); S, B, errors = [], [], []
+    t0 = time.time(); eng = engine or Engine(model_dir, device=device); S, B, errors = [], [], []
+    if progress: progress(0, 1, "device: " + eng.device)
     info = {v: video_info(v) for v in videos}; tot = sum(min(i["duration_s"], max_seconds or 1e12) for i in info.values() if i) or 1; done = 0
     for v in videos:
         name = os.path.splitext(os.path.basename(v))[0]; i = info[v]

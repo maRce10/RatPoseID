@@ -7,17 +7,46 @@ BODYPARTS = ['Nose', 'Left_ear', 'Right_ear', 'Spine_1', 'Center', 'Spine_2', 'L
 STRIDE, LOCREF_STDEV = 8.0, 7.2801
 
 
-def session(path, threads=0):
-    """ONNX Runtime session: an NVIDIA (CUDA) or DirectML graphics card if this ONNX Runtime has one, otherwise the processor.
+GPU_NAMES = {"CUDAExecutionProvider": "cuda", "DmlExecutionProvider": "directml"}
+
+
+def _speed(sess, probe, reps=1):
+    import time
+    sess.run(None, probe); t = time.perf_counter()
+    for _ in range(reps): sess.run(None, probe)
+    return (time.perf_counter() - t) / reps
+
+
+def session(path, threads=0, probe=None, device="auto"):
+    """ONNX Runtime session: on a graphics card (NVIDIA with CUDA, or any card with DirectML on Windows) when this ONNX Runtime
+    supports one and, with DirectML, if probe (an input dict) is given, the card is faster than the processor on it (DirectML also
+    runs on the slow software adapter of computers without a card); otherwise on the processor. device: "auto" or "cpu".
     CoreML (macOS) is not used: it cannot compile these models."""
     import onnxruntime as ort
     o = ort.SessionOptions()
     if threads: o.intra_op_num_threads = threads
-    gpu = [p for p in ("CUDAExecutionProvider", "DmlExecutionProvider") if p in ort.get_available_providers()]
-    if gpu:
-        try: return ort.InferenceSession(path, o, providers=gpu + ["CPUExecutionProvider"])
+    cpu = lambda: ort.InferenceSession(path, o, providers=["CPUExecutionProvider"])
+    gpu = [p for p in GPU_NAMES if p in ort.get_available_providers()] if device == "auto" else []
+    if not gpu: return cpu()
+    if hasattr(ort, "preload_dlls"):
+        try: ort.preload_dlls()                   # CUDA and cuDNN libraries installed with pip (nvidia-* packages), if any
         except Exception: pass
-    return ort.InferenceSession(path, o, providers=["CPUExecutionProvider"])
+    g = ort.SessionOptions()
+    if threads: g.intra_op_num_threads = threads
+    if gpu[0] == "DmlExecutionProvider": g.enable_mem_pattern = False; g.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
+    try:
+        sg = ort.InferenceSession(path, g, providers=[gpu[0], "CPUExecutionProvider"])
+        if sg.get_providers()[0] == "CPUExecutionProvider": return sg
+        if probe is None or gpu[0] == "CUDAExecutionProvider": return sg   # an NVIDIA card is always faster
+        sc = cpu()
+        return sg if _speed(sg, probe) < _speed(sc, probe) else sc
+    except Exception:
+        return cpu()
+
+
+def device_name(sess):
+    """"cuda", "directml" or "cpu" """
+    return GPU_NAMES.get(sess.get_providers()[0], "cpu")
 
 
 def decode(pp, lr):

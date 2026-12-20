@@ -23,10 +23,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: windows-latest, file: RatPoseID_instalador.exe, ort: "onnxruntime"}
+          - {os: windows-latest, file: RatPoseID_instalador.exe, ort: "onnxruntime-directml"}
           - {os: macos-15, file: RatPoseID_mac_apple_silicon.dmg, ort: "onnxruntime"}
           - {os: macos-15-intel, file: RatPoseID_mac_intel.dmg, ort: "onnxruntime==1.19.2"}
           - {os: ubuntu-22.04, file: RatPoseID_ubuntu_amd64.deb, ort: "onnxruntime"}
+          - {os: ubuntu-22.04, file: RatPoseID_ubuntu_amd64_nvidia.deb, ort: "onnxruntime-gpu[cuda,cudnn]==1.22.0"}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -56,7 +57,7 @@ jobs:
         run: |
           case "$RUNNER_OS" in
             Windows) dist/RatPoseID/RatPoseID.exe --selftest selftest.txt || true ;;
-            macOS) find dist/RatPoseID.app -name 'cv2*.so'; dist/RatPoseID.app/Contents/MacOS/RatPoseID --selftest selftest.txt || true ;;
+            macOS) dist/RatPoseID.app/Contents/MacOS/RatPoseID --selftest selftest.txt || true ;;
             Linux) sudo apt-get update -q; sudo apt-get install -yq xvfb; xvfb-run -a dist/RatPoseID/RatPoseID --selftest selftest.txt || true ;;
           esac
           cat selftest.txt; grep -q '^OK' selftest.txt

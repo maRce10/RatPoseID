@@ -362,5 +362,29 @@
  "(faltan unos {t} s)": {
   "en": "(about {t} s left)",
   "pt": "(faltam uns {t} s)"
+ },
+ "Usar la tarjeta gráfica si hay una y es más rápida que el procesador": {
+  "en": "Use the graphics card if there is one and it is faster than the processor",
+  "pt": "Usar a placa de vídeo se houver uma e ela for mais rápida que o processador"
+ },
+ "tarjeta gráfica NVIDIA": {
+  "en": "NVIDIA graphics card",
+  "pt": "placa de vídeo NVIDIA"
+ },
+ "tarjeta gráfica": {
+  "en": "graphics card",
+  "pt": "placa de vídeo"
+ },
+ "procesador": {
+  "en": "processor",
+  "pt": "processador"
+ },
+ "tarjeta gráfica y procesador": {
+  "en": "graphics card and processor",
+  "pt": "placa de vídeo e processador"
+ },
+ "Analizando con: {d}": {
+  "en": "Analyzing with: {d}",
+  "pt": "Analisando com: {d}"
  }
 }

@@ -30,6 +30,8 @@ def windows(P, S, Z, model):
 
 def predict(X, model):
     """probabilities (windows, 5) averaged over the trees of the 4 models, and the smoothed behavior (index)"""
-    p = np.mean([m.predict_proba(X) for m in model["models"]], 0)
+    from threadpoolctl import threadpool_limits
+    with threadpool_limits(1):        # one thread: with many (OpenMP) it can be hundreds of times slower when the processor is busy
+        p = np.mean([m.predict_proba(X) for m in model["models"]], 0)
     q = p * np.r_[1, model["grooming_weight"], 1, 1, 1]; q = q / q.sum(1, keepdims=True)
     return p, viterbi(q, model["prior"], model["log_transition"])

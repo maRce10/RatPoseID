@@ -12,15 +12,28 @@ def _emb(sess, x):
     return sess.run(None, {"image": t})[0]
 
 
-def video_pass(frames, P, sess, batch=32, progress=None, cancel=None):
-    """frames: iterator of BGR frames; P: filtered tracks (frames, 14, 3). Returns S (frames, 12) and Z (frames, 3072) float16"""
+def interpolate(Z, done):
+    """frames without embeddings (done False) get a linear interpolation of the nearest frames with them"""
+    t = np.flatnonzero(done)
+    if len(t) == len(Z) or len(t) == 0: return Z
+    if len(t) == 1: Z[:] = Z[t[0]]; return Z
+    n = len(Z); i = np.clip(np.searchsorted(t, np.arange(n), side="right") - 1, 0, len(t) - 2); a, b = t[i], t[i + 1]
+    w = np.clip((np.arange(n) - a) / np.maximum(b - a, 1), 0, 1)[:, None].astype(np.float32)
+    return (Z[a].astype(np.float32) * (1 - w) + Z[b].astype(np.float32) * w).astype(np.float16)
+
+
+def video_pass(frames, P, sess, batch=32, every=1, progress=None, cancel=None):
+    """frames: iterator of BGR frames; P: filtered tracks (frames, 14, 3). Returns S (frames, 12) and Z (frames, 3072) float16.
+    every: embeddings only every so many frames (and the last), the others interpolated (faster)"""
     n = len(P); sx = np.nanmedian(P[:, :, 0], 1); sy = np.nanmedian(P[:, :, 1], 1); cx, cy = crop_centres(P)
     S = np.full((n, 12), np.nan, np.float32); Z = np.zeros((n, 3072), np.float16)
-    crops = {}; prev = None; i = 0; done = 0; app, mot, idx = [], [], []
+    crops = {}; prev = None; i = 0; done = np.zeros(n, bool); app, mot, idx = [], [], []
     def flush():
         if idx:
             a, m = _emb(sess, np.stack(app)), _emb(sess, np.stack(mot)); Z[idx] = np.c_[a, m].astype(np.float16); app.clear(); mot.clear(); idx.clear()
     def emit(t, last):                                             # embeddings of frame t, when frames up to t+2 are read
+        if t % every and t != last: return
+        done[t] = True
         q = lambda k: crops[min(max(t + k, 0), last)].astype(np.int16)
         mv = np.clip(np.stack([abs(q(0) - q(-2)), abs(q(2) - q(0)), abs(q(2) - q(-2))], 2) * 4, 0, 255).astype(np.uint8)
         app.append(np.repeat(crops[t][..., None], 3, 2)); mot.append(mv); idx.append(t)
@@ -39,4 +52,4 @@ def video_pass(frames, P, sess, batch=32, progress=None, cancel=None):
     last = i - 1
     for t in range(max(i - 2, 0), i): emit(t, last)
     flush()
-    return S[:i], Z[:i]
+    return S[:i], interpolate(Z[:i], done[:i])

@@ -182,7 +182,7 @@ class App(tk.Tk):
         self.body = None
         self.lang_name = tk.StringVar(value=LANGS[i18n.get_lang()]); self.out = tk.StringVar(value=out)
         self.dist = tk.StringVar(value="px"); self.cal_all, self.cal_each = None, {}
-        self.bin = tk.StringVar(value="1"); self.minutes = tk.StringVar(value="0"); self.fmt = tk.StringVar(value=next(iter(TABLE_FORMATS))); self.points = tk.BooleanVar(value=False)
+        self.bin = tk.StringVar(value="1"); self.minutes = tk.StringVar(value="0"); self.fmt = tk.StringVar(value=next(iter(TABLE_FORMATS))); self.points = tk.BooleanVar(value=False); self.use_gpu = tk.BooleanVar(value=True)
         self.build(); self.add(files)
         self.protocol("WM_DELETE_WINDOW", self.on_close)
 
@@ -252,6 +252,8 @@ class App(tk.Tk):
         ttk.Label(r2, text=tr("Analizar solo los primeros ")).pack(side="left"); ttk.Spinbox(r2, from_=0, to=600, width=5, textvariable=self.minutes).pack(side="left")
         ttk.Label(r2, text=tr(" minutos (0 = todo el video)")).pack(side="left")
         ttk.Checkbutton(r2, text=tr("Guardar los puntos del cuerpo (formato de DeepLabCut)"), variable=self.points).pack(side="left", padx=(30, 0))
+        r3 = ttk.Frame(f4); r3.pack(fill="x", padx=6, pady=(0, 6))
+        ttk.Checkbutton(r3, text=tr("Usar la tarjeta gráfica si hay una y es más rápida que el procesador"), variable=self.use_gpu).pack(side="left")
 
         # run / progress
         f5 = ttk.Frame(body); f5.pack(fill="x", **pad)
@@ -411,7 +413,7 @@ class App(tk.Tk):
         self.cancel.clear(); self.lang_box.config(state="disabled"); self.go_btn.config(state="disabled"); self.cancel_btn.config(state="normal"); self.open_btn.config(state="disabled")
         self.pb["value"] = 0; self.t0 = time.time()
         args = dict(videos=list(self.files), out_dir=out, calibration=cal, bin_s=bn * 60, max_seconds=mins * 60 if mins > 0 else None,
-                    table_format=TABLE_FORMATS[self.fmt.get()], save_points=bool(self.points.get()))
+                    table_format=TABLE_FORMATS[self.fmt.get()], save_points=bool(self.points.get()), device="auto" if self.use_gpu.get() else "cpu")
         self.worker = threading.Thread(target=self.run_worker, args=(args,), daemon=True); self.worker.start()
         self.after(200, self.poll)
 
@@ -438,15 +440,21 @@ class App(tk.Tk):
                         eta = "   " + (tr("(faltan unos {t} min)", t=round(rest / 60)) if rest >= 90 else tr("(faltan unos {t} s)", t=round(max(rest, 1))))
                     msg = self.stage(m[2]); self.status.config(text=msg + eta)
                     name = msg.split(":")[0]
-                    if ":" in msg and name != self.last_msg: self.last_msg = name; self.write(name)
+                    if m[2].startswith("device: "): self.write(msg)
+                    elif ":" in msg and name != self.last_msg: self.last_msg = name; self.write(name)
                 else:
                     self.finish(m); return
         except queue.Empty:
             pass
         self.after(250, self.poll)
 
+    def device_text(self, d):
+        return {"cuda": tr("tarjeta gráfica NVIDIA"), "directml": tr("tarjeta gráfica"), "cpu": tr("procesador"),
+                "mixed": tr("tarjeta gráfica y procesador")}.get(d, d)
+
     def stage(self, msg):
         """the engine reports in English; show it in the language of the program"""
+        if msg.startswith("device: "): return tr("Analizando con: {d}", d=self.device_text(msg[8:]))
         for en, es in (("body points", "puntos del cuerpo"), ("images and behaviors", "imágenes y conductas")):
             if msg.endswith(en): return msg[:-len(en)] + tr(es)
         return msg
@@ -456,7 +464,7 @@ class App(tk.Tk):
         mins = (time.time() - self.t0) / 60
         if m[0] == "done":
             r = m[1]; self.pb["value"] = 100; self.pct.config(text="100 %"); self.open_btn.config(state="normal")
-            txt = tr("Listo: {k} de {n} videos analizados en {m} min ({d}).", k=r["n_ok"], n=r["n_videos"], m=f"{mins:.1f}", d=r["device"])
+            txt = tr("Listo: {k} de {n} videos analizados en {m} min ({d}).", k=r["n_ok"], n=r["n_videos"], m=f"{mins:.1f}", d=self.device_text(r["device"]))
             self.status.config(text=txt); self.write(txt)
             for e in r["errors"]: self.write(f"  {e['video']}: {e['error']}")
             messagebox.showinfo(APP_NAME, txt + "\n\n" + tr("Resultados en:") + f"\n{self.out.get()}")
