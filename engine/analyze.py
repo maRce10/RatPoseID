@@ -8,7 +8,7 @@ analyze(videos, out_dir, model_dir, ...) writes, in English:
   per_video/<video>_points.csv     (optional) tracked body points, in the DeepLabCut format
 """
 import os, json, time, datetime, numpy as np, pandas as pd, cv2
-import pose, vision, classify
+import pose, vision, classify, stream
 
 FPS = 30.0; HEIGHT = 480
 BEHAVIORS = ["Locomotion", "Grooming", "Immobility", "Rearing", "Resting"]
@@ -118,11 +118,10 @@ class Engine:
         """tracks, behaviors and position of one video; progress(fraction, stage)"""
         info = video_info(path); scale = HEIGHT / info["h"]
         n = int(info["duration_s"] * FPS) if max_seconds is None else int(min(info["duration_s"], max_seconds) * FPS)
-        P = pose.track(frames(path, n), n, self.pose, progress=lambda i, m: progress and progress(.5 * i / m, "points"), cancel=cancel)
-        if P is None: raise Cancelled()
-        n = len(P); P = pose.median_filter(P)
-        S, Z = vision.video_pass(frames(path, n), P, self.dino, every=self.image_every, progress=lambda i, m: progress and progress(.5 + .5 * i / m, "images"), cancel=cancel)
-        if S is None: raise Cancelled()
+        r = stream.run(frames(path, n), n, self.pose, self.dino, every=self.image_every,
+                       progress=lambda i, m: progress and progress(i / max(m, 1), "analysis"), cancel=cancel)
+        if r is None: raise Cancelled()
+        P, S, Z = r; n = len(P)
         s, X = classify.windows(P, S, Z, self.model); p, y = classify.predict(X, self.model)
         return dict(P=P, starts=s, prob=p, y=y, n=n, scale=scale, info=info)
 
@@ -163,7 +162,7 @@ def analyze(videos, out_dir, model_dir, calibration=None, bin_s=60, max_seconds=
         d = min(i["duration_s"], max_seconds or 1e12)
         def pr(f, stage, d=d, name=name):
             if cancel and cancel(): raise Cancelled()
-            if progress: progress((done + f * d) / tot, 1, f"{name}: " + {"points": "body points", "images": "images and behaviors"}[stage])
+            if progress: progress((done + f * d) / tot, 1, f"{name}: " + "analysis")
         try:
             r = eng.video(v, max_seconds, pr, cancel)
             cal = calibration.get(v) if isinstance(calibration, dict) and "mode" not in calibration else calibration

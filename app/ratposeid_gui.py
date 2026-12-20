@@ -457,7 +457,7 @@ class App(tk.Tk):
     def stage(self, msg):
         """the engine reports in English; show it in the language of the program"""
         if msg.startswith("device: "): return tr("Analizando con: {d}", d=self.device_text(msg[8:]))
-        for en, es in (("body points", "puntos del cuerpo"), ("images and behaviors", "imágenes y conductas")):
+        for en, es in (("analysis", "analizando"),):
             if msg.endswith(en): return msg[:-len(en)] + tr(es)
         return msg
 

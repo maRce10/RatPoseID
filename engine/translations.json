@@ -15,14 +15,6 @@
   "en": "Calibrate each video separately (the camera changed between videos)",
   "pt": "Calibrar cada vídeo separadamente (a câmera mudou entre vídeos)"
  },
- "puntos del cuerpo": {
-  "en": "body points",
-  "pt": "pontos do corpo"
- },
- "imágenes y conductas": {
-  "en": "images and behaviors",
-  "pt": "imagens e comportamentos"
- },
  "piso de {w:g} × {h:g} cm": {
   "en": "floor of {w:g} × {h:g} cm",
   "pt": "piso de {w:g} × {h:g} cm"
@@ -386,5 +378,9 @@
  "Analizando con: {d}": {
   "en": "Analyzing with: {d}",
   "pt": "Analisando com: {d}"
+ },
+ "analizando": {
+  "en": "analyzing",
+  "pt": "analisando"
  }
 }
